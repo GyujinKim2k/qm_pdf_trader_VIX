@@ -1,0 +1,24 @@
+[project]
+name = "qm-pdf-trader-vix"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "matplotlib",
+  "tqdm",
+  "torch>=2.1",
+  "scipy",
+  "yfinance",
+  "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

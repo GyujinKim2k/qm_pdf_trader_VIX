@@ -1,0 +1,65 @@
+{
+  "data_root": "data/processed/IVE_pdf_daily_logretMedian_uw_nx128_kde",
+  "context_len": 24,
+  "nx": 128,
+  "bandwidth": 5,
+  "phase_hidden": 32,
+  "dt": 1.0,
+  "learnable_dt": false,
+  "h_encoder_type": "attention",
+  "h_encoder_hidden": 32,
+  "h_encoder_attn_heads": 4,
+  "h_encoder_attn_layers": 2,
+  "h_encoder_attn_dropout": 0.1,
+  "n_lags": 6,
+  "combiner_type": "mlp",
+  "base_loss": "cramer",
+  "gamma": 0.95,
+  "lambda_spectral": 0.01,
+  "lambda_signal": 0.05,
+  "signal_warmup_epoch": 50,
+  "signal_weights": {
+    "expected_return": 0.0,
+    "risk_reward": 0.0,
+    "log_variance": 1.0,
+    "skewness": 1.0,
+    "tail_ratio": 3.0,
+    "cvar_down": 2.0,
+    "cvar_up": 2.0,
+    "entropy": 1.0,
+    "divergence": 0.0
+  },
+  "lambda_pnl": 0.0,
+  "pnl_warmup_epoch": 50,
+  "pnl_cost_bps": 5.0,
+  "pnl_fill_sharpness": 100.0,
+  "use_trading_head": false,
+  "trading_head_hidden": 32,
+  "drift_feature_dim": 4,
+  "median_feature_dim": 1,
+  "direction_head_dim": 64,
+  "direction_time_dim": 4,
+  "lambda_direction": 1.0,
+  "batch_size": 64,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "patience": 15,
+  "curriculum": [
+    [
+      50,
+      1,
+      0.0003
+    ],
+    [
+      50,
+      5,
+      0.0001
+    ],
+    [
+      50,
+      20,
+      3e-05
+    ]
+  ],
+  "output_dir": "runs/qm_vix_train"
+}
